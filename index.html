@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEDGE Application Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="header">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Logo-kedge.JPG" alt="KEDGE Logo">
+            <h1>KEDGE Application Tracker 🎓</h1>
+        </div>
+        <button id="addApplicationBtn" class="btn btn-primary">+ Add Application</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div id="totalApplications" class="stat-number">0</div>
+            <div class="stat-label">Total Applications</div>
+        </div>
+        <div class="stat-box">
+            <div id="activeApplications" class="stat-number">0</div>
+            <div class="stat-label">Active (Applied/Int.)</div>
+        </div>
+        <div class="stat-box">
+            <div id="interviews" class="stat-number">0</div>
+            <div class="stat-label">Interviews</div>
+        </div>
+        <div class="stat-box">
+            <div id="offers" class="stat-number">0</div>
+            <div class="stat-label">Offers</div>
+        </div>
+        <div class="stat-box">
+            <div id="rejected" class="stat-number">0</div>
+            <div class="stat-label">Rejected</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search company, title, or notes..." />
+        <select id="statusFilter">
+            <option value="">Filter Status: All</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <button class="btn btn-danger" onclick="app.clear()">Clear All</button>
+    </div>
+
+    <div id="applicationsGrid" class="applications"></div>
+    <div id="emptyState" class="empty-state">No applications yet. Click '+ Add Application' to begin tracking your job hunt! 🚀</div>
+</div>
+
+<div id="applicationModal" class="modal">
+    <div class="modal-content">
+        <a href="#" id="closeModal" class="close-btn">&times;</a>
+        <h2 id="modalTitle" style="color: var(--kedge-navy); margin-bottom: 20px;">Add Application</h2>
+
+        <form id="applicationForm">
+            <div class="form-group">
+                <label for="companyName">Company Name <span style="color: red;">*</span></label>
+                <input type="text" id="companyName" required maxlength="100">
+            </div>
+            <div class="form-group">
+                <label for="jobTitle">Job Title <span style="color: red;">*</span></label>
+                <input type="text" id="jobTitle" required maxlength="100">
+            </div>
+            <div class="form-group">
+                <label for="jobUrl">Job Posting URL (Optional)</label>
+                <input type="url" id="jobUrl" placeholder="https://linkedin.com/jobs/...">
+            </div>
+            <div class="form-group">
+                <label for="applicationDate">Application Date <span style="color: red;">*</span></label>
+                <input type="date" id="applicationDate" required>
+            </div>
+            <div class="form-group">
+                <label for="status">Status <span style="color: red;">*</span></label>
+                <select id="status" required>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div id="offerDetailsGroup" class="hidden">
+                <h4 style="color: var(--kedge-red); margin-top: 15px; margin-bottom: 10px;">Offer Details</h4>
+                <div class="form-group">
+                    <label for="offerSalary">Annual Salary/Compensation (€)</label>
+                    <input type="number" id="offerSalary" placeholder="e.g., 50000" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="offerDeadline">Acceptance Deadline (Optional)</label>
+                    <input type="date" id="offerDeadline">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" rows="4" placeholder="Any key contacts, interview dates, or feedback..." maxlength="500"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
